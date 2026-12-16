@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 /**
  * Reads MCP tool arguments and retains the first validation error.
+ * Missing and null values are treated alike; callers validate required arguments.
  * Callers must check error() before using the parsed values.
  */
 final class ToolArguments {
@@ -22,11 +23,10 @@ final class ToolArguments {
     }
 
     String string(String name, String defaultValue) {
-        if (!arguments.containsKey(name)) {
+        Object value = arguments.get(name);
+        if (value == null) {
             return defaultValue;
         }
-
-        Object value = arguments.get(name);
 
         if (value instanceof String text) {
             return text;
@@ -37,11 +37,10 @@ final class ToolArguments {
     }
 
     boolean bool(String name, boolean defaultValue) {
-        if (!arguments.containsKey(name)) {
+        Object value = arguments.get(name);
+        if (value == null) {
             return defaultValue;
         }
-
-        Object value = arguments.get(name);
 
         if (value instanceof Boolean flag) {
             return flag;
@@ -62,11 +61,10 @@ final class ToolArguments {
     }
 
     Number number(String name) {
-        if (!arguments.containsKey(name)) {
+        Object value = arguments.get(name);
+        if (value == null) {
             return null;
         }
-
-        Object value = arguments.get(name);
 
         if (value instanceof Number number
                 && Double.isFinite(number.doubleValue())) {

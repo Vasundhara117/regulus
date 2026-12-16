@@ -6,6 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -58,6 +59,39 @@ class Iso20022ValidatorToolTest {
         ));
 
         assertThat(result).isEqualTo(validate(false));
+    }
+
+    @Test
+    void defaultsToFalseWhenStrictModeIsNull() {
+        Map<String, Object> arguments = new HashMap<>(Map.of(
+                "message", "<Document/>",
+                "messageType", "pacs.008"
+        ));
+        arguments.put("strictMode", null);
+
+        ToolResult result = tool.handle(arguments);
+
+        assertThat(result).isEqualTo(validate(false));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "message, Message is required",
+            "messageType, Message type is required"
+    })
+    void rejectsNullRequiredArgumentLikeMissingArgument(String name, String error) {
+        Map<String, Object> arguments = new HashMap<>(Map.of(
+                "message", "<Document/>",
+                "messageType", "pacs.008"
+        ));
+        arguments.remove(name);
+        ToolResult missing = tool.handle(arguments);
+        arguments.put(name, null);
+
+        ToolResult explicitNull = tool.handle(arguments);
+
+        assertThat(missing).isEqualTo(ToolResult.error(error));
+        assertThat(explicitNull).isEqualTo(missing);
     }
 
     private ToolResult validateIban(String iban) {

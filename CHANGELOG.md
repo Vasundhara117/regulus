@@ -18,6 +18,10 @@ API may change between minor versions.
 - `risk_score` and `iso20022_validate` now accept numeric and boolean
   strings where applicable and report invalid arguments by name and
   expected type instead of exposing Java cast errors (#45).
+- `risk_score` and `iso20022_validate` treat explicit JSON `null` as a
+  missing argument, so optional fields use their defaults instead of
+  producing type errors. Null required fields report the same required-argument
+  errors as missing fields, and other invalid types remain rejected (#56).
 - The `card-number` PII rule only redacts numbers that pass the Luhn check, so
   epoch-millisecond timestamps and long references are no longer masked as
   cards (#52).

@@ -6,6 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -16,6 +17,65 @@ class RiskScoringToolTest {
 
     private ToolResult score(String currency, Object amount) {
         return tool.handle(Map.of("transactionId", "test-1", "amount", amount, "currency", currency));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"senderCountry", "receiverCountry", "paymentType", "isFirstTransaction", "customerSegment"})
+    void usesDefaultForNullOptionalArgument(String name) {
+        Map<String, Object> arguments = new HashMap<>(Map.of(
+                "transactionId", "test-1",
+                "amount", 100,
+                "currency", "GBP"
+        ));
+        arguments.put(name, null);
+
+        ToolResult result = tool.handle(arguments);
+
+        assertThat(result.isError()).isFalse();
+        var assessment = (Map<?, ?>) result.content().getFirst().data();
+        assertThat(assessment.get("score")).isEqualTo(0);
+        assertThat(assessment.get("factors")).isEqualTo(List.of());
+        var metadata = (Map<?, ?>) assessment.get("metadata");
+        assertThat(metadata.get("customerSegment")).isEqualTo("RETAIL");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"transactionId", "amount", "currency"})
+    void rejectsNullRequiredArgumentLikeMissingArgument(String name) {
+        Map<String, Object> arguments = new HashMap<>(Map.of(
+                "transactionId", "test-1",
+                "amount", 100,
+                "currency", "GBP"
+        ));
+        arguments.remove(name);
+        ToolResult missing = tool.handle(arguments);
+        arguments.put(name, null);
+
+        ToolResult explicitNull = tool.handle(arguments);
+
+        assertThat(missing).isEqualTo(ToolResult.error("transactionId, amount, and currency are required"));
+        assertThat(explicitNull).isEqualTo(missing);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "senderCountry, string",
+            "receiverCountry, string",
+            "paymentType, string",
+            "isFirstTransaction, boolean",
+            "customerSegment, string"
+    })
+    void rejectsWrongOptionalArgumentType(String name, String expectedType) {
+        Map<String, Object> arguments = new HashMap<>(Map.of(
+                "transactionId", "test-1",
+                "amount", 100,
+                "currency", "GBP"
+        ));
+        arguments.put(name, 123);
+
+        ToolResult result = tool.handle(arguments);
+
+        assertThat(result).isEqualTo(ToolResult.error(name + " must be a " + expectedType));
     }
 
     @Test
