@@ -14,6 +14,17 @@ API may change between minor versions.
   uses are the same in 1.16.0 and 2.0.0; 1.16.0 already has `onRunErrorCallback`, the only
   addition since 1.2.0 (#10).
 
+### Removed
+
+- **Breaking:** the deprecated `group.esploro.regulus.adk.plugins.PolicyContext` record and
+  `PolicyContextBridge.toAdkPlugin(...)`. `PolicyDecider.decide(...)` and `DefaultPolicyEngine`
+  now take `group.esploro.regulus.policy.model.PolicyContext`; the target of a call is carried in
+  the `PolicyDecider.TARGET_KIND` and `PolicyDecider.TARGET_ID` attributes. Build the context
+  from an `Identity` with `PolicyContextBridge.toPolicyModel(...)`. `regulus-ai-identity-bridge`
+  no longer depends on `regulus-ai-adk-plugins` (#13).
+- Every module declares `junit-platform-launcher` as `testRuntimeOnly`, clearing the Gradle 9
+  deprecation about implicit test-framework loading (#13).
+
 ### Fixed
 
 - The CLI and generated projects use the Regulus version from the CLI JAR manifest (#7).
