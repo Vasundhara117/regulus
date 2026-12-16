@@ -7,12 +7,12 @@ name = "regulus-adk"
 version = "0.1.0.dev0"
 description = "Regulus compliance controls for Google ADK Python agents, enforced by the Regulus control plane."
 readme = "README.md"
-license = "Apache-2.0"
+license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Esploro Group" }]
 classifiers = [
   "Development Status :: 3 - Alpha",
-  "License :: OSI Approved :: Apache Software License",
+  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Topic :: Security",
 ]

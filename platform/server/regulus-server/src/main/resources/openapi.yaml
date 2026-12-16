@@ -16,8 +16,8 @@ info:
     every endpoint except `/v1/health` and `/v1/openapi.yaml` needs
     `Authorization: Bearer <token>`.
   license:
-    name: Apache-2.0
-    identifier: Apache-2.0
+    name: MIT
+    identifier: MIT
 servers:
   - url: http://127.0.0.1:8787
 security:
