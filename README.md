@@ -320,6 +320,16 @@ labelled [`good first issue`](https://github.com/esploro-group/regulus/issues?q=
 New controls ship as `BasePlugin` implementations; compliance docs follow the
 [regtech-explainer template](docs/decisions/ADR-009-regtech-as-product-docs.md).
 
+## Further reading
+
+[*Governed by Design*](https://github.com/esploro-group/governed-by-design) is an open book series from Esploro Group Press on building compliant AI agents in financial services. These chapters discuss the problems this project addresses:
+
+- *Architecture & Strategy*, Chapter 8: [Resilience and Kill Switch Architecture](https://esploro-group.github.io/governed-by-design/architecture/arc-8/)
+- *Architecture & Strategy*, Chapter 11: [Observability Architecture](https://esploro-group.github.io/governed-by-design/architecture/arc-11/)
+- *Implementation & Operations*, Chapter 16: [Observability Implementation](https://esploro-group.github.io/governed-by-design/implementation/imp-16/)
+
+The book's [tools page](https://esploro-group.github.io/governed-by-design/tools/) lists this project next to open-source alternatives.
+
 <!-- contributors:start -->
 ## Contributors
 
