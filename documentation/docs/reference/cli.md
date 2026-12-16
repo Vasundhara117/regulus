@@ -47,7 +47,7 @@ my-agent/
 | `--region` | `europe-west2` | Residency region pinned in `application.yaml`. |
 | `--package` | `com.example.agent` | Java package for `AgentApplication`. |
 | `--regulus-version` | bundled | Regulus version pinned in `build.gradle.kts`. |
-| `--adk-version` | `1.2.0` | ADK version pinned in `build.gradle.kts`. |
+| `--adk-version` | `2.0.0` (the ADK version this CLI was built against) | ADK version pinned in `build.gradle.kts`. |
 | `--dir` | `.` | Parent directory to create the project under. |
 | `--force` | `false` | Overwrite the target directory if it exists. |
 

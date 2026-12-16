@@ -62,8 +62,7 @@ public final class InitCommand implements Callable<Integer> {
     private String regulusVersion = Scaffold.DEFAULT_REGULUS_VERSION;
 
     @Option(names = "--adk-version",
-            description = "Override the ADK version pinned in the scaffold (default: " +
-                    Scaffold.DEFAULT_ADK_VERSION + ").")
+            description = "Override the ADK version pinned in the scaffold (default: ${DEFAULT-VALUE}).")
     private String adkVersion = Scaffold.DEFAULT_ADK_VERSION;
 
     @Option(names = "--dir", description = "Parent directory to create the project in (default: cwd).")

@@ -6,6 +6,14 @@ API may change between minor versions.
 
 ## [Unreleased]
 
+### Changed
+
+- Google ADK (Java) moves from 1.2.0 to 2.0.0. The version is set once, as `adkVersion` in
+  `gradle.properties`, and the BOM, the examples, the CLI scaffold (`--adk-version` default) and
+  the Gradle plugin's `adkVersion` default all read it. The `Plugin` callback signatures Regulus
+  uses are the same in 1.16.0 and 2.0.0; 1.16.0 already has `onRunErrorCallback`, the only
+  addition since 1.2.0 (#10).
+
 ### Fixed
 
 - The CLI and generated projects use the Regulus version from the CLI JAR manifest (#7).

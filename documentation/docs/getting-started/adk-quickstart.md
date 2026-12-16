@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.google.adk:google-adk:1.2.0")
+    implementation("com.google.adk:google-adk:2.0.0")
     implementation(platform("group.esploro:regulus-ai-bom:0.2.0-SNAPSHOT")) // from mavenLocal() until released
     implementation("group.esploro:regulus-ai-adk-spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-web")

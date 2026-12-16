@@ -16,7 +16,7 @@ repositories {
 
 dependencies {
     // Google ADK
-    val adkVersion: String = providers.gradleProperty("adkVersion").getOrElse("1.2.0")
+    val adkVersion: String = providers.gradleProperty("adkVersion").get() // root gradle.properties
     implementation("com.google.adk:google-adk:$adkVersion")
 
     // Regulus on ADK — the suite a real app pulls in

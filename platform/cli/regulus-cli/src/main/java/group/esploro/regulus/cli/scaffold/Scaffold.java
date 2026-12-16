@@ -1,5 +1,7 @@
 package group.esploro.regulus.cli.scaffold;
 
+import group.esploro.regulus.cli.BuildInfo;
+
 import group.esploro.regulus.cli.RegulusCli;
 
 import java.io.IOException;
@@ -22,7 +24,7 @@ import java.util.Map;
 public final class Scaffold {
 
     public static final String DEFAULT_REGULUS_VERSION = RegulusCli.VERSION;
-    public static final String DEFAULT_ADK_VERSION     = "1.2.0";
+    public static final String DEFAULT_ADK_VERSION     = BuildInfo.ADK_VERSION;
 
     public int create(ScaffoldRequest req) throws IOException {
         Path target = req.parentDir().toAbsolutePath().resolve(req.name()).normalize();

@@ -1,7 +1,7 @@
 # Regulus
 
 [![Java 21](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
-[![ADK 1.2.0](https://img.shields.io/badge/Google%20ADK-1.2.0-blue)](https://github.com/google/adk-java)
+[![ADK 2.0.0](https://img.shields.io/badge/Google%20ADK-2.0.0-blue)](https://github.com/google/adk-java)
 [![Docs](https://img.shields.io/badge/docs-in%20repo-blueviolet)](documentation/docs/index.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
