@@ -17,8 +17,12 @@ import java.nio.file.StandardOpenOption;
 import java.util.Map;
 
 /**
- * Appends one {@link SealedAuditEvent} per line, the format {@code regulus audit verify} reads.
+ * Writes one {@link SealedAuditEvent} per line, the format {@code regulus audit verify} reads.
  * Each line is flushed before {@link #emitSealed} returns.
+ *
+ * <p>A new {@link AuditTrail} starts its chain at the genesis hash, so appending to a file from an
+ * earlier process would produce a chain that does not verify. If the file already has content it
+ * is renamed to {@code <name>.<epoch-millis>} first, and each process writes a chain of its own.
  */
 final class JsonlAuditSink implements AuditSink, AutoCloseable {
 
@@ -34,6 +38,9 @@ final class JsonlAuditSink implements AuditSink, AutoCloseable {
         try {
             Path parent = file.toAbsolutePath().getParent();
             if (parent != null) Files.createDirectories(parent);
+            if (Files.exists(file) && Files.size(file) > 0) {
+                Files.move(file, file.resolveSibling(file.getFileName() + "." + System.currentTimeMillis()));
+            }
             this.out = Files.newBufferedWriter(file, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
